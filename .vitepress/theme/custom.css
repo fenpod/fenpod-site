@@ -1,0 +1,305 @@
+/**
+ * Fenpod — design tokens (see docs/BRANDING.md → Visual identity).
+ * Light + dark themes share semantic palette; surfaces differ.
+ */
+
+:root {
+  /* Brand palette — Tailwind-aligned */
+  --wb-blue: #2563eb;
+  --wb-blue-soft: #3b82f6;
+  --wb-purple: #7c3aed;
+  --wb-cyan: #06b6d4;
+  --wb-green: #10b981;
+  --wb-yellow: #f59e0b;
+  --wb-red: #ef4444;
+
+  --wb-gradient: linear-gradient(135deg, var(--wb-blue) 0%, var(--wb-purple) 100%);
+
+  /* Home feature cards (HomeFeatures.vue) */
+  --wb-feature-card-bg: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+  --wb-feature-card-border: rgba(15, 23, 42, 0.08);
+  --wb-feature-card-hover-border: rgba(37, 99, 235, 0.35);
+  --wb-feature-card-hover-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+
+  /* Page backdrop (BackgroundDecor.vue) */
+  --wb-page-bg: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  --wb-grid-line: rgba(15, 23, 42, 0.07);
+  --wb-grid-size: 48px;
+  --wb-grid-mask: radial-gradient(ellipse at 50% 25%, #000 20%, transparent 85%);
+  --wb-glow-opacity: 0.35;
+  --wb-glow-a: rgba(37, 99, 235, 0.35);
+  --wb-glow-b: rgba(14, 116, 144, 0.25);
+
+  --wb-font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --wb-font-mono:
+    'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+
+  /* VitePress overrides — light theme */
+  --vp-c-brand-1: #2563eb;
+  --vp-c-brand-2: #3b82f6;
+  --vp-c-brand-3: #1d4ed8;
+  --vp-c-brand-soft: rgba(37, 99, 235, 0.16);
+
+  --vp-c-text-1: #0f172a;
+  --vp-c-text-2: #475569;
+  --vp-c-text-3: #64748b;
+
+  --vp-font-family-base: var(--wb-font-sans);
+  --vp-font-family-mono: var(--wb-font-mono);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: var(--wb-gradient);
+  --vp-home-hero-tagline-color: #475569;
+
+  /* Doc chrome — frosted glass over full-page grid */
+  --wb-glass-blur: 12px;
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.78);
+  --vp-sidebar-bg-color: rgba(255, 255, 255, 0.68);
+  --vp-local-nav-bg-color: rgba(255, 255, 255, 0.78);
+  --vp-nav-screen-bg-color: rgba(248, 250, 252, 0.92);
+}
+
+.dark,
+html.dark {
+  --wb-feature-card-bg: linear-gradient(160deg, rgba(22, 34, 60, 0.92) 0%, rgba(13, 22, 42, 0.92) 100%);
+  --wb-feature-card-border: rgba(96, 130, 196, 0.22);
+  --wb-feature-card-hover-border: rgba(96, 165, 250, 0.45);
+  --wb-feature-card-hover-shadow: 0 18px 40px rgba(5, 10, 25, 0.45);
+
+  --wb-page-bg: radial-gradient(ellipse at 50% -10%, #0e1a36 0%, #08101e 55%, #050a16 100%);
+  --wb-grid-line: rgba(148, 163, 184, 0.14);
+  --wb-grid-mask: radial-gradient(ellipse at 50% 18%, #000 8%, transparent 92%);
+  --wb-glow-opacity: 0.55;
+  --wb-glow-a: rgba(37, 99, 235, 0.55);
+  --wb-glow-b: rgba(14, 116, 144, 0.45);
+
+  --vp-nav-bg-color: rgba(8, 16, 30, 0.78);
+  --vp-sidebar-bg-color: rgba(8, 16, 30, 0.72);
+  --vp-local-nav-bg-color: rgba(8, 16, 30, 0.78);
+  --vp-nav-screen-bg-color: rgba(8, 16, 30, 0.94);
+}
+
+.dark {
+  --vp-c-bg: #08101e;
+  --vp-c-bg-alt: #0a1426;
+  --vp-c-bg-soft: rgba(20, 32, 58, 0.7);
+  --vp-c-bg-elv: rgba(16, 26, 48, 0.92);
+
+  --vp-c-text-1: #f1f5f9;
+  --vp-c-text-2: #94a3b8;
+  --vp-c-text-3: #64748b;
+
+  --vp-c-divider: rgba(96, 130, 196, 0.18);
+  --vp-c-gutter: transparent;
+
+  --vp-c-brand-1: #3b82f6;
+  --vp-c-brand-2: #60a5fa;
+  --vp-c-brand-3: #93c5fd;
+  --vp-c-brand-soft: rgba(59, 130, 246, 0.22);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+  --vp-home-hero-tagline-color: #94a3b8;
+
+  --vp-button-brand-bg: #2563eb;
+  --vp-button-brand-hover-bg: #3b82f6;
+  --vp-button-brand-active-bg: #1d4ed8;
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-active-border: transparent;
+
+  --vp-button-alt-bg: rgba(20, 32, 58, 0.7);
+  --vp-button-alt-hover-bg: rgba(28, 44, 78, 0.85);
+  --vp-button-alt-border: rgba(96, 130, 196, 0.3);
+  --vp-button-alt-hover-border: rgba(96, 130, 196, 0.55);
+  --vp-button-alt-text: #e2e8f0;
+}
+
+/* Page paint lives on .wb-bg (BackgroundDecor); keep shell transparent */
+body,
+.VPApp {
+  background: transparent;
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+}
+
+/* Z-stacking — fixed backdrop behind page chrome */
+.wb-bg {
+  z-index: 0;
+}
+
+.VPNav,
+.VPContent,
+.VPFooter {
+  position: relative;
+  z-index: 1;
+}
+
+/* Nav — glass on doc pages; home hero stays fully transparent */
+.VPNavBar:not(.home.top) {
+  background: var(--vp-nav-bg-color) !important;
+  backdrop-filter: saturate(140%) blur(var(--wb-glass-blur));
+  -webkit-backdrop-filter: saturate(140%) blur(var(--wb-glass-blur));
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.VPNavBar.home.top {
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+/* Logo sits next to wordmark */
+.VPNavBarTitle .title img {
+  height: 28px;
+  width: auto;
+  margin-right: 8px;
+}
+
+/* Hero typography — gradient name, clear space below fixed nav */
+.VPHome .VPHero {
+  padding-top: calc(var(--vp-nav-height, 64px) + 72px);
+  padding-bottom: 32px;
+}
+
+@media (max-width: 768px) {
+  .VPHome .VPHero {
+    padding-top: calc(var(--vp-nav-height, 64px) + 48px);
+  }
+}
+
+.VPHome .VPHero .name,
+.VPHome .VPHero .text {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.VPHome .VPHero .name {
+  font-size: clamp(36px, 4.4vw, 56px);
+  background: var(--vp-home-hero-name-background);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.VPHome .VPHero .text {
+  font-size: clamp(28px, 3.6vw, 44px);
+  color: var(--vp-c-text-1);
+}
+
+.VPHome .VPHero .tagline {
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 520px;
+}
+
+.VPHome .wb-trust {
+  padding: 8px 24px 40px;
+}
+
+.VPHome .VPHero .actions {
+  margin-top: 28px;
+}
+
+/* Brand button uses primary gradient */
+.VPButton.brand {
+  background: var(--wb-gradient);
+  border: none;
+  color: #fff;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+}
+
+.VPButton.brand:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.35);
+}
+
+/* Hero image slot (terminal mockup) */
+.VPHome .VPHero .image {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
+.VPHome .VPHero .image-container,
+.VPHome .VPHero .image-bg,
+.VPHome .VPHero .image-src {
+  display: none;
+}
+
+/* Feature grid: layout lives in HomeFeatures.vue; theme tokens above */
+
+/* --------------------------------------------------------------------------
+   Doc layout (/onboarding, /windows-iso, /install) — grid runs full width;
+   sidebars and outline use frosted glass instead of opaque panels.
+   -------------------------------------------------------------------------- */
+
+.VPDoc,
+.VPDoc .container,
+.VPContent.has-sidebar {
+  background: transparent !important;
+}
+
+/* Left sidebar */
+.VPSidebar {
+  backdrop-filter: saturate(140%) blur(var(--wb-glass-blur));
+  -webkit-backdrop-filter: saturate(140%) blur(var(--wb-glass-blur));
+  border-right: 1px solid var(--vp-c-divider);
+}
+
+/* On-page nav (prev/next, outline toggle) */
+.VPLocalNav {
+  background: var(--vp-local-nav-bg-color) !important;
+  backdrop-filter: saturate(140%) blur(var(--wb-glass-blur));
+  -webkit-backdrop-filter: saturate(140%) blur(var(--wb-glass-blur));
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+/* Right “On this page” outline */
+.VPDoc .aside-container {
+  background: var(--vp-sidebar-bg-color) !important;
+  backdrop-filter: saturate(140%) blur(var(--wb-glass-blur));
+  -webkit-backdrop-filter: saturate(140%) blur(var(--wb-glass-blur));
+}
+
+.VPDoc .content-container {
+  background: transparent !important;
+}
+
+/* Footer */
+.VPFooter {
+  background: transparent;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+/* Mobile sidebar drawer */
+.VPSidebar.open {
+  backdrop-filter: saturate(140%) blur(16px);
+  -webkit-backdrop-filter: saturate(140%) blur(16px);
+}
+
+/* Two-column media grid used on tour pages */
+.wb-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+.wb-pair img { border-radius: 10px; border: 1px solid var(--vp-c-divider); }
+.wb-pair p { margin: 0 0 6px; }
+/* Problem cards on the Why page */
+.wb-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0 28px; }
+.wb-cards > div { border: 1px solid var(--vp-c-divider); border-radius: 12px; padding: 14px 16px; background: var(--vp-c-bg-soft); }
+.wb-cards strong { display: block; margin-bottom: 4px; }
+.wb-cards p { margin: 0; font-size: .92rem; color: var(--vp-c-text-2); }
+
+/* Wide, media-first marketing pages */
+.wb-wide .VPDoc .container,
+.wb-wide .VPDoc .content,
+.wb-wide .VPDoc .content-container { max-width: 1100px !important; }
+.wb-wide .vp-doc pre { white-space: pre-wrap; word-break: break-all; }

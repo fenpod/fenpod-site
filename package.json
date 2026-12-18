@@ -1,0 +1,18 @@
+{
+  "name": "fenpod-website",
+  "description": "Fenpod documentation site (private)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync-docs": "node scripts/sync-docs.mjs",
+    "dev": "npm run sync-docs && VITEPRESS_BASE=/ vitepress dev",
+    "build": "npm run sync-docs && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}

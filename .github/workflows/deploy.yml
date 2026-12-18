@@ -1,0 +1,64 @@
+# Publish VitePress to GitHub Pages at the custom domain fenpod.com (public/CNAME).
+# One-time: repo Settings → Pages → Build and deployment → Source: GitHub Actions.
+
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v7
+
+      # Underscore prefix + srcExclude keeps OSS markdown out of the VitePress page graph.
+      - name: Checkout fenpod/fenpod (doc sources)
+        uses: actions/checkout@v7
+        with:
+          repository: fenpod/fenpod
+          path: _upstream/fenpod
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install and build
+        env:
+          FENPOD_SRC_ROOT: ${{ github.workspace }}/_upstream/fenpod
+          # Optional repository variables (Settings → Secrets and variables → Actions → Variables);
+          # when set they override site-offer.json without a commit.
+          FENPOD_PRO_CHECKOUT_URL: ${{ vars.FENPOD_PRO_CHECKOUT_URL }}
+          FENPOD_PRO_CONTACT_EMAIL: ${{ vars.FENPOD_PRO_CONTACT_EMAIL }}
+          FENPOD_PRO_INSTALL_SCRIPT_URL: ${{ vars.FENPOD_PRO_INSTALL_SCRIPT_URL }}
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,10 @@
+{
+  "_comment": "Fenpod Pro commercial settings for the site. Every field can be overridden at build time with the env var in brackets. Empty values hide the matching button or line.",
+  "seller": "Inoyu",
+  "price": "CHF 29",
+  "pricePeriod": "per developer per month",
+  "trialDays": 30,
+  "checkoutUrl": "",
+  "contactEmail": "",
+  "proInstallScriptUrl": "https://github.com/fenpod/fenpod-pro-dist/releases/latest/download/install-pro.sh"
+}
