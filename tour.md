@@ -14,7 +14,7 @@ Recorded on a Linux workstation with a real Windows 11 guest. Nothing is mocked;
 
 ## Windows installs itself
 
-`fenpod project up --from-scratch` — ISO, unattended setup, guest agent. About 30 minutes, no clicks.
+`fenpod project up --from-scratch` — ISO, unattended setup, guest agent. About 9 minutes on a Linux workstation with KVM (AI-measured), no clicks.
 
 <DemoVideo name="10-windows-install" />
 
@@ -29,6 +29,8 @@ We built our own agent, tray and web UI for the guest. The tray shows every step
 ![Waiting while Windows services itself](/media/tray-windows-busy.webp)
 
 ![Installing from the catalog](/media/tray-installing.webp)
+
+![Deploy complete](/media/tray-complete.webp)
 
 </div>
 
@@ -65,13 +67,13 @@ Every job, log and installed package, inside the guest or from the host (`fenpod
 </div>
 <div>
 
-**A project is a folder you commit** — `fenpod.toml` + state
+**A project is a folder you commit** — `fenpod quickstart` writes `fenpod.toml` + state
 
 <DemoVideo name="03-project" />
 </div>
 <div>
 
-**Talk to the guest, no RDP** — `check-guest`, `guest-inventory`, `guest-logs`
+**Talk to the guest, no RDP** — `list-vms`, `vm-status`
 
 <DemoVideo name="04-vm-guest" />
 </div>
@@ -83,7 +85,7 @@ Every job, log and installed package, inside the guest or from the host (`fenpod
 </div>
 <div>
 
-**Pro: offline cache, remote hosts** — `cache`, `remote`
+**Pro: know why setup is stuck** — `install-phase`, `diagnose`
 
 <DemoVideo name="06-pro" />
 </div>
