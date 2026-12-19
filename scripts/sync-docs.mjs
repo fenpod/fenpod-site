@@ -42,6 +42,11 @@ const catalogSrc = path.join(
 const catalogDest = path.join(siteRoot, 'public/fenpod-catalog.json')
 const catalogSigSrc = catalogSrc + '.sig'
 const catalogSigDest = catalogDest + '.sig'
+const imageManifestSigSrc = imageManifestSrc + '.sig'
+const imageManifestSigDest = imageManifestDest + '.sig'
+// The installer entry point, so the install command can be https://fenpod.com/install.sh
+const installScriptSrc = path.join(ossRoot, 'install.sh')
+const installScriptDest = path.join(siteRoot, 'public/install.sh')
 
 const stalePaths = [
   'branding.md',
@@ -147,6 +152,24 @@ if (fs.existsSync(catalogSrc)) {
   console.log('sync-docs: fenpod-catalog.json → public/')
 } else {
   console.warn(`sync-docs: skip Fenpod catalog (missing ${catalogSrc})`)
+}
+
+// `fenpod update` only accepts the image manifest with a valid signature.
+if (fs.existsSync(imageManifestSigSrc)) {
+  fs.copyFileSync(imageManifestSigSrc, imageManifestSigDest)
+  console.log('sync-docs: image-manifest.json.sig → public/')
+} else {
+  fs.rmSync(imageManifestSigDest, { force: true })
+  console.warn(`sync-docs: skip image manifest signature (missing ${imageManifestSigSrc})`)
+}
+
+if (fs.existsSync(installScriptSrc)) {
+  fs.mkdirSync(path.dirname(installScriptDest), { recursive: true })
+  fs.copyFileSync(installScriptSrc, installScriptDest)
+  console.log('sync-docs: install.sh → public/')
+} else {
+  console.error(`sync-docs: missing ${installScriptSrc}`)
+  process.exit(1)
 }
 
 if (fs.existsSync(catalogSigSrc)) {
