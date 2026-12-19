@@ -1,4 +1,4 @@
-// Run with: node --test scripts/
+// Run with: npm test   (node --test scripts/*.test.mjs)
 // Runs sync-docs.mjs in a scratch copy of the site against a fake source tree.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
