@@ -2,7 +2,7 @@
 import Terminal from './Terminal.vue'
 
 const steps = [
-  { num: '1', title: 'Install Community CLI', detail: 'curl …/fenpod/…/install.sh | bash' },
+  { num: '1', title: 'Install Community CLI', detail: 'curl -fsSL https://fenpod.com/install.sh | bash' },
   { num: '2', title: 'Run the wizard', detail: 'fenpod quickstart' },
   { num: '3', title: 'Launch your VM', detail: 'fenpod project up --from-scratch' },
 ]
@@ -24,7 +24,7 @@ const steps = [
         class="wb-quick__term"
         title="Quick start commands"
         :lines="[
-          { prompt: '$', text: 'curl -fsSL https://raw.githubusercontent.com/fenpod/fenpod/main/install.sh | bash' },
+          { prompt: '$', text: 'curl -fsSL https://fenpod.com/install.sh | bash' },
           { prompt: '$', text: 'fenpod quickstart' },
           { prompt: '$', text: 'fenpod project up --from-scratch' },
         ]"

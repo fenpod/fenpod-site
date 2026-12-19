@@ -15,4 +15,6 @@ architecture/
 public/image-manifest.json
 public/fenpod-catalog.json
 public/fenpod-catalog.json.sig
+public/image-manifest.json.sig
+public/install.sh
 _upstream/

@@ -26,6 +26,7 @@ const o = computed(() => theme.value.offer ?? {})
       <p class="wb-offer__sub">{{ o.pricePeriod }}<span v-if="o.trialDays"> · {{ o.trialDays }}-day free trial</span></p>
       <ul>
         <li>Everything in Community</li>
+        <li>Saved installs: rebuild the same VM in about a minute</li>
         <li>Guest tray with live progress, on by default</li>
         <li>Host package cache: rebuild offline, download once</li>
         <li>Visual Studio, Node and .NET toolchain recipes</li>

@@ -8,6 +8,7 @@
   },
   "scripts": {
     "sync-docs": "node scripts/sync-docs.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "dev": "npm run sync-docs && VITEPRESS_BASE=/ vitepress dev",
     "build": "npm run sync-docs && vitepress build",
     "preview": "vitepress preview"

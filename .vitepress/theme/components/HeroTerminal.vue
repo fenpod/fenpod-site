@@ -7,7 +7,7 @@ import Terminal from './Terminal.vue'
     class="wb-hero-term"
     title="Install Community and launch"
     :lines="[
-      { prompt: '$', text: 'curl -fsSL https://raw.githubusercontent.com/fenpod/fenpod/main/install.sh | bash' },
+      { prompt: '$', text: 'curl -fsSL https://fenpod.com/install.sh | bash' },
       { prompt: '$', text: 'fenpod quickstart' },
       { prompt: '$', text: 'fenpod project up --from-scratch' },
       { prompt: '>', cursor: true },

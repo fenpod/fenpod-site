@@ -23,6 +23,7 @@ Starting a Windows VM is easy. Getting **the same working guest every time, unat
 <div><strong>Windows Update mid-build</strong><p>It competes with installers and reboots at will.</p></div>
 <div><strong>Installers that need a desktop</strong><p>They hang when run from a service.</p></div>
 <div><strong>Reboots between packages</strong><p>Steps run twice, or get skipped.</p></div>
+<div><strong>Rebuilds that take as long as the first build</strong><p>A saved install brings the same VM back in about a minute. <em>Pro</em></p></div>
 <div><strong>Visual Studio offline</strong><p>Gigabytes to download on every rebuild. <em>Pro</em></p></div>
 <div><strong>Two architectures</strong><p>Apple Silicon needs ARM64; Linux usually x64.</p></div>
 </div>
