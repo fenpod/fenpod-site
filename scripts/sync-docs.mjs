@@ -158,9 +158,16 @@ if (fs.existsSync(catalogSrc)) {
 if (fs.existsSync(imageManifestSigSrc)) {
   fs.copyFileSync(imageManifestSigSrc, imageManifestSigDest)
   console.log('sync-docs: image-manifest.json.sig → public/')
+} else if (fs.existsSync(imageManifestSrc)) {
+  // Publishing the manifest without its signature makes every `fenpod update`
+  // fail ("signature check failed"): stop the build instead.
+  fs.rmSync(imageManifestSigDest, { force: true })
+  console.error(
+    `sync-docs: ${imageManifestSrc} is published but its signature ${imageManifestSigSrc} is missing`,
+  )
+  process.exit(1)
 } else {
   fs.rmSync(imageManifestSigDest, { force: true })
-  console.warn(`sync-docs: skip image manifest signature (missing ${imageManifestSigSrc})`)
 }
 
 if (fs.existsSync(installScriptSrc)) {

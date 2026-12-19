@@ -2,7 +2,7 @@
 import Terminal from './Terminal.vue'
 
 const steps = [
-  { num: '1', title: 'Install Community CLI', detail: 'curl fenpod.com/install.sh | bash' },
+  { num: '1', title: 'Install Community CLI', detail: 'curl -fsSL https://fenpod.com/install.sh | bash' },
   { num: '2', title: 'Run the wizard', detail: 'fenpod quickstart' },
   { num: '3', title: 'Launch your VM', detail: 'fenpod project up --from-scratch' },
 ]
