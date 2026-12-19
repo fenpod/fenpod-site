@@ -14,7 +14,7 @@ Recorded on a Linux workstation with a real Windows 11 guest. Nothing is mocked;
 
 ## Windows installs itself
 
-`fenpod project up --from-scratch` — ISO, unattended setup, guest agent. About 9 minutes on a Linux workstation with KVM (AI-measured), no clicks.
+`fenpod project up --from-scratch` — ISO, unattended setup, guest agent. About 9 minutes on a Linux workstation with KVM, no clicks. With a 12-package developer bundle the whole build takes about 17 minutes; with Pro, rebuilding the same VM later starts from a saved install and takes about one minute. (Figures AI-measured on one Linux x64 computer; to be checked by people.)
 
 <DemoVideo name="10-windows-install" />
 
