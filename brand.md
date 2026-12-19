@@ -10,6 +10,8 @@ next: false
 
 # Brand
 
+**The name:** Fenpod, said **FEN-pod**. *Fen-* comes from *fenêtre* / *Fenster* / *finestra* (window); a *pod* is a disposable unit, created, used and thrown away. Always one word with a capital F: Fenpod, never "Fen Pod" or "FenPod"; the command is `fenpod`.
+
 <div class="wb-pair">
 <div style="background:#ffffff;border-radius:10px;padding:12px">
 
